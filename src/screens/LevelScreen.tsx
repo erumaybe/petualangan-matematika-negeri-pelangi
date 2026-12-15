@@ -20,7 +20,11 @@ import {
   RibbonSvg,
   WovenBasketView,
 } from '../components/illustrations/MathObjects';
-import { CheckCircleIcon, PlayTriangleIcon } from '../components/illustrations/Icons';
+import {
+  CheckCircleIcon,
+  PlayTriangleIcon,
+  SpeakerOnIcon,
+} from '../components/illustrations/Icons';
 import {
   playGentleRetrySound,
   playLevelCompleteFanfare,
@@ -202,7 +206,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
 
   const renderLevel1 = (q: Level1Question) => (
     <>
-      <WovenBasketView width={300} label={`Keranjang berisi ${q.count} buah`}>
+      <WovenBasketView width={420} label={`Keranjang berisi ${q.count} buah`}>
         {Array.from({ length: q.count }).map((_, idx) => {
           const orderPos = countedIndices.indexOf(idx);
           const isCounted = orderPos !== -1;
@@ -216,7 +220,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
                 isCounted ? `Buah ke-${orderPos + 1} sudah dihitung` : 'Ketuk buah untuk menghitung'
               }
             >
-              <ItemSvg kind={q.fruit} size={52} />
+              <ItemSvg kind={q.fruit} size={82} />
               {isCounted && <span className="count-chip">{orderPos + 1}</span>}
             </button>
           );
@@ -224,7 +228,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
       </WovenBasketView>
 
       <div className="helper-caption">
-        Ketuk buah satu per satu untuk membantu berhitung, lalu pilih angkanya.
+        Ketuk buahnya satu per satu untuk menghitung, lalu pilih angka yang cocok.
       </div>
 
       <div className="options-row" role="group" aria-label="Pilihan angka">
@@ -246,7 +250,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
               aria-label={`Pilih angka ${opt}${isTried ? ', sudah dicoba' : ''}`}
             >
               <span>{opt}</span>
-              {isWinner && <CheckCircleIcon size={22} />}
+              {isWinner && <CheckCircleIcon size={24} />}
             </button>
           );
         })}
@@ -267,12 +271,12 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
           aria-label={`Pilih ${q.basketA.label} berisi ${q.basketA.count} buah`}
         >
           <span className="basket-label-badge">{q.basketA.label}</span>
-          <WovenBasketView width={220}>
+          <WovenBasketView width={310}>
             {Array.from({ length: q.basketA.count }).map((_, i) => (
-              <ItemSvg key={i} kind={q.basketA.fruit} size={42} />
+              <ItemSvg key={i} kind={q.basketA.fruit} size={64} />
             ))}
           </WovenBasketView>
-          <span style={{ fontWeight: 800 }}>
+          <span style={{ fontWeight: 800, fontSize: '1rem' }}>
             {triedKeys.includes('basket-A') ? 'Sudah dicoba' : 'Ketuk Keranjang A'}
           </span>
         </button>
@@ -292,12 +296,12 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
           >
             {q.basketB.label}
           </span>
-          <WovenBasketView width={220}>
+          <WovenBasketView width={310}>
             {Array.from({ length: q.basketB.count }).map((_, i) => (
-              <ItemSvg key={i} kind={q.basketB.fruit} size={42} />
+              <ItemSvg key={i} kind={q.basketB.fruit} size={64} />
             ))}
           </WovenBasketView>
-          <span style={{ fontWeight: 800 }}>
+          <span style={{ fontWeight: 800, fontSize: '1rem' }}>
             {triedKeys.includes('basket-B') ? 'Sudah dicoba' : 'Ketuk Keranjang B'}
           </span>
         </button>
@@ -366,7 +370,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
                 <div className="group-items-2x2">
                   {grp.items.map((item, idx) => (
                     <div key={idx} className="group-item-cell">
-                      <ItemSvg kind={item.kind} size={50} />
+                      <ItemSvg kind={item.kind} size={76} />
                       <span>{item.label}</span>
                     </div>
                   ))}
@@ -408,7 +412,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
                 aria-pressed={isSelected}
                 aria-label={`${item.label}. Ketuk lalu ketuk keranjang tujuan, atau seret ke keranjang`}
               >
-                <ItemSvg kind={item.kind} size={46} />
+                <ItemSvg kind={item.kind} size={70} />
                 <span>{item.label}</span>
               </button>
             );
@@ -442,7 +446,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
           {placedItems.length > 0 && (
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
               {placedItems.map((item) => (
-                <ItemSvg key={item.id} kind={item.kind} size={38} label={item.label} />
+                <ItemSvg key={item.id} kind={item.kind} size={54} label={item.label} />
               ))}
             </div>
           )}
@@ -567,7 +571,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
         <div className="pattern-sequence-box" aria-label="Urutan pola">
           {q.sequence.map((tok, idx) => (
             <div key={idx} className="pattern-slot">
-              <PatternTokenSvg token={tok} size={56} />
+              <PatternTokenSvg token={tok} size={68} />
             </div>
           ))}
           <div
@@ -585,7 +589,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
             }
           >
             {selectedWinningOption ? (
-              <PatternTokenSvg token={selectedWinningOption.token} size={56} />
+              <PatternTokenSvg token={selectedWinningOption.token} size={68} />
             ) : (
               '?'
             )}
@@ -611,9 +615,9 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
                 onClick={() => evaluatePatternChoice(opt.id)}
                 aria-label={`Pilih ${opt.token.label}${isTried ? ', sudah dicoba' : ''}`}
               >
-                <PatternTokenSvg token={opt.token} size={58} />
+                <PatternTokenSvg token={opt.token} size={76} />
                 <span>{opt.token.label}</span>
-                {isWinner && <CheckCircleIcon size={20} />}
+                {isWinner && <CheckCircleIcon size={22} />}
               </button>
             );
           })}
@@ -704,8 +708,22 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
           </div>
 
           <div className="play-area-column">
-            <div className="speech-bubble" role="status" aria-live="polite">
-              {currentQuestion.prompt}
+            <div className="speech-row">
+              <div className="speech-bubble" role="status" aria-live="polite">
+                {currentQuestion.prompt}
+              </div>
+              <button
+                type="button"
+                className="speak-question-btn"
+                onClick={() =>
+                  playVoiceClip(currentQuestion.id, currentQuestion.prompt, true)
+                }
+                aria-label="Dengarkan soal ini"
+                title="Dengarkan soal"
+              >
+                <SpeakerOnIcon size={26} />
+                <span>Dengar</span>
+              </button>
             </div>
 
             {currentQuestion.level === 1 && renderLevel1(currentQuestion)}

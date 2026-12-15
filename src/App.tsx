@@ -16,6 +16,19 @@ import { LevelScreen } from './screens/LevelScreen';
 import { ClosingScreen } from './screens/ClosingScreen';
 import { CompanionModal } from './screens/CompanionModal';
 
+const PREFETCH_ASSETS = [
+  './assets/bg-map.webp',
+  './assets/bg-meadow.webp',
+  './assets/prop-basket.webp',
+  './assets/char-owl.webp',
+  './assets/mascot-bunny.webp',
+  './assets/mascot-fox.webp',
+  './assets/mascot-bear.webp',
+  './assets/mascot-turtle.webp',
+  './assets/mascot-deer.webp',
+  './assets/prop-trophy.webp',
+];
+
 export const App: React.FC = () => {
   const [saveState, setSaveState] = useState<GameSaveState>(() => loadSaveState());
   const [screen, setScreen] = useState<ScreenId>('opening');
@@ -24,6 +37,17 @@ export const App: React.FC = () => {
   useEffect(() => {
     persistSaveState(saveState);
   }, [saveState]);
+
+  // Warm upcoming screen sprites after initial paint so transitions feel instant.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      PREFETCH_ASSETS.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const navigateTo = (nextScreen: ScreenId) => {
     stopNarration();
@@ -134,10 +158,10 @@ export const App: React.FC = () => {
 
   const stageBgFile =
     screen === 'opening' || screen === 'closing'
-      ? './assets/bg-opening.jpg'
+      ? './assets/bg-opening.webp'
       : screen === 'map'
-        ? './assets/bg-map.jpg'
-        : './assets/bg-meadow.jpg';
+        ? './assets/bg-map.webp'
+        : './assets/bg-meadow.webp';
 
   return (
     <div className="app-shell">
