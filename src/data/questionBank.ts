@@ -80,7 +80,7 @@ const LEVEL_1_DASAR: Level1Question[] = [
     prompt: 'Kelinci memetik stroberi segar. Ada berapa stroberi di keranjang?',
     fruit: 'strawberry',
     count: 3,
-    options: [2, 3, 5],
+    options: [3, 4, 5],
   },
   {
     id: 'l1-d3',

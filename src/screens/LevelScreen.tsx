@@ -54,6 +54,18 @@ const NUMBER_WORDS = [
   'Sepuluh',
 ];
 
+const OPTION_TONE_SETS: Array<[number, number, number]> = [
+  [2, 3, 4],
+  [5, 0, 1],
+  [3, 4, 2],
+];
+
+const PAIR_BTN_SETS: Array<[string, string]> = [
+  ['btn-cta-blue', 'btn-cta-green'],
+  ['btn-cta-plum', 'btn-cta-gold'],
+  ['btn-cta-green', 'btn-cta-blue'],
+];
+
 export const LevelScreen: React.FC<LevelScreenProps> = ({
   levelId,
   tier,
@@ -232,12 +244,14 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
           const key = `opt-${opt}`;
           const isWinner = status === 'correct' && opt === q.count;
           const isTried = triedKeys.includes(key);
+          const toneSet = OPTION_TONE_SETS[questionIdx % OPTION_TONE_SETS.length];
+          const toneClass = `tone-${toneSet[idx % toneSet.length]}`;
           return (
             <button
               key={opt}
               type="button"
               disabled={status === 'correct'}
-              className={`option-number-btn tone-${idx % 3} ${isTried ? 'is-tried' : ''} ${
+              className={`option-number-btn ${toneClass} ${isTried ? 'is-tried' : ''} ${
                 isWinner ? 'is-winner' : ''
               }`}
               onClick={() =>
@@ -301,7 +315,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
         <button
           type="button"
           disabled={status === 'correct'}
-          className={`btn-cta-plum ${triedKeys.includes('basket-A') ? 'is-tried' : ''}`}
+          className={`${PAIR_BTN_SETS[questionIdx % PAIR_BTN_SETS.length][0]} ${triedKeys.includes('basket-A') ? 'is-tried' : ''}`}
           onClick={() =>
             q.correctAnswer === 'A' ? handleCorrectAnswer() : handleWrongAttempt('basket-A')
           }
@@ -311,7 +325,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
         <button
           type="button"
           disabled={status === 'correct'}
-          className={`btn-cta-gold ${triedKeys.includes('basket-B') ? 'is-tried' : ''}`}
+          className={`${PAIR_BTN_SETS[questionIdx % PAIR_BTN_SETS.length][1]} ${triedKeys.includes('basket-B') ? 'is-tried' : ''}`}
           onClick={() =>
             q.correctAnswer === 'B' ? handleCorrectAnswer() : handleWrongAttempt('basket-B')
           }
@@ -541,7 +555,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
             <button
               type="button"
               disabled={status === 'correct'}
-              className={`btn-cta-plum ${triedKeys.includes('len-A') ? 'is-tried' : ''}`}
+              className={`${PAIR_BTN_SETS[questionIdx % PAIR_BTN_SETS.length][0]} ${triedKeys.includes('len-A') ? 'is-tried' : ''}`}
               onClick={() =>
                 q.correctCompare === 'A' ? handleCorrectAnswer() : handleWrongAttempt('len-A')
               }
@@ -551,7 +565,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
             <button
               type="button"
               disabled={status === 'correct'}
-              className={`btn-cta-gold ${triedKeys.includes('len-B') ? 'is-tried' : ''}`}
+              className={`${PAIR_BTN_SETS[questionIdx % PAIR_BTN_SETS.length][1]} ${triedKeys.includes('len-B') ? 'is-tried' : ''}`}
               onClick={() =>
                 q.correctCompare === 'B' ? handleCorrectAnswer() : handleWrongAttempt('len-B')
               }
@@ -563,23 +577,27 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
 
         {q.mode === 'count-blocks' && q.blockOptions && (
           <div className="options-row">
-            {q.blockOptions.map((opt, idx) => (
-              <button
-                key={opt}
-                type="button"
-                disabled={status === 'correct'}
-                className={`option-number-btn tone-${idx % 3} ${
-                  triedKeys.includes(`blk-${opt}`) ? 'is-tried' : ''
-                }`}
-                onClick={() =>
-                  opt === q.itemA.units
-                    ? handleCorrectAnswer()
-                    : handleWrongAttempt(`blk-${opt}`)
-                }
-              >
-                {opt} balok
-              </button>
-            ))}
+            {q.blockOptions.map((opt, idx) => {
+              const toneSet = OPTION_TONE_SETS[(questionIdx + 1) % OPTION_TONE_SETS.length];
+              const toneClass = `tone-${toneSet[idx % toneSet.length]}`;
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  disabled={status === 'correct'}
+                  className={`option-number-btn ${toneClass} ${
+                    triedKeys.includes(`blk-${opt}`) ? 'is-tried' : ''
+                  }`}
+                  onClick={() =>
+                    opt === q.itemA.units
+                      ? handleCorrectAnswer()
+                      : handleWrongAttempt(`blk-${opt}`)
+                  }
+                >
+                  {opt} balok
+                </button>
+              );
+            })}
           </div>
         )}
       </>
