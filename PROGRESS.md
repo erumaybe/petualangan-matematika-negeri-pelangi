@@ -30,8 +30,9 @@
   - [ ] Uji klik otomatis di Chrome (`chrome_devtools`) masih menunggu remote debugging diaktifkan oleh pengguna.
 - [x] **M8: Publikasi Repositori GitHub**
   - Menginisialisasi repo Git `main`, membuat `.gitignore` & `vercel.json`, login GitHub CLI (`erumaybe`), serta mengunggah seluruh kode game, aset, audio MP3, dokumen `.md`, dan `.docx` ke GitHub (`https://github.com/erumaybe/petualangan-matematika-negeri-pelangi`).
-- [ ] **M9: Deploy ke Vercel**
-  - Menghubungkan repo atau menjalankan deploy ke Vercel (Production `main` dan Preview per branch).
+- [x] **M9: Deploy ke Vercel**
+  - Terhubung langsung ke GitHub (`erumaybe/petualangan-matematika-negeri-pelangi`) melalui proyek Vercel `petualangan-matematika-negeri-pelangi` (`prj_kDtKloPdepliVbi5udpRMjglyIJN`).
+  - Deploy Production (`main`) berhasil (`READY`) di `https://petualangan-matematika-negeri-pelan.vercel.app` (HTML, gambar aset, dan audio MP3 terverifikasi `HTTP 200`); push ke branch lain otomatis membuat Preview URL terpisah.
 
 ---
 
