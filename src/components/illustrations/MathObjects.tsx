@@ -169,20 +169,18 @@ export const WovenBasketView: React.FC<{
   children?: React.ReactNode;
   width?: number;
   label?: string;
-}> = ({ children, width = 410, label }) => (
+}> = ({ children, width = 390, label }) => (
   <div className="basket-wrapper" style={{ width: '100%', maxWidth: `${width}px` }}>
     <div className="basket-items-layer">{children}</div>
-    <div className="basket-img-crop">
-      <img
-        src="./assets/prop-basket.webp"
-        alt={label ?? ''}
-        aria-hidden={label ? undefined : true}
-        width={width}
-        height={Math.round(width * 0.42)}
-        decoding="async"
-        className="basket-painted-img"
-      />
-    </div>
+    <img
+      src="./assets/prop-basket.webp"
+      alt={label ?? ''}
+      aria-hidden={label ? undefined : true}
+      width={width}
+      height={Math.round(width * 0.72)}
+      decoding="async"
+      className="basket-painted-img"
+    />
   </div>
 );
 
