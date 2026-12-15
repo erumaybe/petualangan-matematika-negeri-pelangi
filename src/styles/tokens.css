@@ -1,0 +1,38 @@
+:root {
+  --color-meadow: #2E7D32;
+  --color-meadow-hover: #246628;
+  --surface-meadow: #F3FAF1;
+  --surface-cream: #FFF9EE;
+  --color-wood: #5D4037;
+  --color-wood-border: #8D6E63;
+  --color-sky: #1565C0;
+  --color-sky-hover: #0D47A1;
+  --surface-sky: #E1F5FE;
+  --color-sun-gold: #FBBF24;
+  --color-sun-gold-hover: #F59E0B;
+  --color-espresso: #2C1810;
+  --color-plum: #6A1B9A;
+  --color-plum-hover: #4A148C;
+  --color-apple-red: #C62828;
+  --surface-butter: #FDE68A;
+  --color-white: #FFFFFF;
+  --color-disabled-bg: #E2E8F0;
+  --color-disabled-fg: #475569;
+
+  --font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+
+  --radius-card: 24px;
+  --radius-button: 18px;
+  --radius-option: 16px;
+  --radius-round: 9999px;
+
+  --shadow-tactile-gold: 0 5px 0 #B45309;
+  --shadow-tactile-green: 0 5px 0 #1B5E20;
+  --shadow-tactile-blue: 0 5px 0 #0D47A1;
+  --shadow-tactile-plum: 0 5px 0 #4A148C;
+  --shadow-tactile-cream: 0 4px 0 #D7CCC8;
+  --shadow-stage: 0 12px 32px rgba(44, 24, 16, 0.14);
+
+  --focus-ring: 0 0 0 4px #FFF9EE, 0 0 0 7px #2C1810;
+}
