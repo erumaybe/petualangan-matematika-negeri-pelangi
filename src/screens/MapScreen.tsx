@@ -57,17 +57,18 @@ export const MapScreen: React.FC<MapScreenProps> = ({
 
       <main className="stage-main">
         <div className="map-summary-bar">
-          <div className="map-stars-summary">
-            <StarIcon size={26} filled />
-            <span>
-              <strong>Bintangmu: {totalStars} dari 15</strong> ({completedCount}/5 misi selesai)
-            </span>
+          <div>
+            <strong>Progres Negeri Pelangi:</strong> {completedCount} dari 5 misi selesai,{' '}
+            {totalStars} dari 15 bintang terkumpul.
+            {completedCount === 0 && (
+              <span> Mulai dari Level 1 untuk mengumpulkan bintang pertamamu.</span>
+            )}
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {completedCount > 0 && (
               <button type="button" className="btn-cta-plum" onClick={onOpenClosing}>
                 <StarIcon size={20} filled />
-                <span>Penghargaan</span>
+                <span>Lihat Penghargaan</span>
               </button>
             )}
             <button type="button" className="btn-cta-cream" onClick={onOpenCompanion}>
@@ -89,9 +90,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                 type="button"
                 role="listitem"
                 disabled={!unlocked}
-                className={`map-node-card map-pos-${id} ${unlocked ? '' : 'is-locked'} ${
-                  unlocked && !lvlProgress.completed ? 'is-next-target' : ''
-                }`}
+                className={`map-node-card map-pos-${id} ${unlocked ? '' : 'is-locked'}`}
                 onClick={() => onSelectLevel(id)}
                 aria-label={
                   unlocked
@@ -106,22 +105,17 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                   >
                     {id}
                   </span>
-                  <LevelBadgeIcon level={id} size={34} />
-                  {lvlProgress.completed && <CheckCircleIcon size={22} />}
-                  {!unlocked && <LockIcon size={20} />}
+                  <LevelBadgeIcon level={id} size={30} />
+                  {lvlProgress.completed && <CheckCircleIcon size={20} />}
+                  {!unlocked && <LockIcon size={18} />}
                 </div>
 
                 <div className="map-node-title">{meta.shortTitle}</div>
 
-                <div className="map-node-footer">
-                  <div className="star-progress-row">
-                    {[0, 1, 2].map((starIdx) => (
-                      <StarIcon key={starIdx} size={20} filled={starIdx < lvlProgress.stars} />
-                    ))}
-                  </div>
-                  {unlocked && !lvlProgress.completed && (
-                    <span className="map-play-chip">Ayo Main!</span>
-                  )}
+                <div className="star-progress-row">
+                  {[0, 1, 2].map((starIdx) => (
+                    <StarIcon key={starIdx} size={18} filled={starIdx < lvlProgress.stars} />
+                  ))}
                 </div>
               </button>
             );

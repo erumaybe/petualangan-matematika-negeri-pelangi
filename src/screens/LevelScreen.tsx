@@ -20,11 +20,7 @@ import {
   RibbonSvg,
   WovenBasketView,
 } from '../components/illustrations/MathObjects';
-import {
-  CheckCircleIcon,
-  PlayTriangleIcon,
-  SpeakerOnIcon,
-} from '../components/illustrations/Icons';
+import { CheckCircleIcon, PlayTriangleIcon } from '../components/illustrations/Icons';
 import {
   playGentleRetrySound,
   playLevelCompleteFanfare,
@@ -206,7 +202,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
 
   const renderLevel1 = (q: Level1Question) => (
     <>
-      <WovenBasketView width={420} label={`Keranjang berisi ${q.count} buah`}>
+      <WovenBasketView width={410} label={`Keranjang berisi ${q.count} buah`}>
         {Array.from({ length: q.count }).map((_, idx) => {
           const orderPos = countedIndices.indexOf(idx);
           const isCounted = orderPos !== -1;
@@ -220,7 +216,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
                 isCounted ? `Buah ke-${orderPos + 1} sudah dihitung` : 'Ketuk buah untuk menghitung'
               }
             >
-              <ItemSvg kind={q.fruit} size={82} />
+              <ItemSvg kind={q.fruit} size={88} />
               {isCounted && <span className="count-chip">{orderPos + 1}</span>}
             </button>
           );
@@ -228,7 +224,7 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
       </WovenBasketView>
 
       <div className="helper-caption">
-        Ketuk buahnya satu per satu untuk menghitung, lalu pilih angka yang cocok.
+        Ketuk buahnya untuk berhitung, lalu pilih angka di bawah.
       </div>
 
       <div className="options-row" role="group" aria-label="Pilihan angka">
@@ -271,14 +267,11 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
           aria-label={`Pilih ${q.basketA.label} berisi ${q.basketA.count} buah`}
         >
           <span className="basket-label-badge">{q.basketA.label}</span>
-          <WovenBasketView width={310}>
+          <WovenBasketView width={280}>
             {Array.from({ length: q.basketA.count }).map((_, i) => (
-              <ItemSvg key={i} kind={q.basketA.fruit} size={64} />
+              <ItemSvg key={i} kind={q.basketA.fruit} size={72} />
             ))}
           </WovenBasketView>
-          <span style={{ fontWeight: 800, fontSize: '1rem' }}>
-            {triedKeys.includes('basket-A') ? 'Sudah dicoba' : 'Ketuk Keranjang A'}
-          </span>
         </button>
 
         <button
@@ -296,14 +289,11 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
           >
             {q.basketB.label}
           </span>
-          <WovenBasketView width={310}>
+          <WovenBasketView width={280}>
             {Array.from({ length: q.basketB.count }).map((_, i) => (
-              <ItemSvg key={i} kind={q.basketB.fruit} size={64} />
+              <ItemSvg key={i} kind={q.basketB.fruit} size={72} />
             ))}
           </WovenBasketView>
-          <span style={{ fontWeight: 800, fontSize: '1rem' }}>
-            {triedKeys.includes('basket-B') ? 'Sudah dicoba' : 'Ketuk Keranjang B'}
-          </span>
         </button>
       </div>
 
@@ -708,22 +698,8 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
           </div>
 
           <div className="play-area-column">
-            <div className="speech-row">
-              <div className="speech-bubble" role="status" aria-live="polite">
-                {currentQuestion.prompt}
-              </div>
-              <button
-                type="button"
-                className="speak-question-btn"
-                onClick={() =>
-                  playVoiceClip(currentQuestion.id, currentQuestion.prompt, true)
-                }
-                aria-label="Dengarkan soal ini"
-                title="Dengarkan soal"
-              >
-                <SpeakerOnIcon size={26} />
-                <span>Dengar</span>
-              </button>
+            <div className="speech-bubble" role="status" aria-live="polite">
+              {currentQuestion.prompt}
             </div>
 
             {currentQuestion.level === 1 && renderLevel1(currentQuestion)}

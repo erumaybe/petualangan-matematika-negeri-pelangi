@@ -33,10 +33,11 @@
 - [x] **M9: Deploy ke Vercel**
   - Terhubung langsung ke GitHub (`erumaybe/petualangan-matematika-negeri-pelangi`) melalui proyek Vercel `petualangan-matematika-negeri-pelangi` (`prj_kDtKloPdepliVbi5udpRMjglyIJN`).
   - Deploy Production (`main`) berhasil (`READY`) di `https://petualangan-matematika-negeri-pelan.vercel.app` (HTML, gambar aset, dan audio MP3 terverifikasi `HTTP 200`); push ke branch lain otomatis membuat Preview URL terpisah.
-- [x] **M10: Optimasi WebP dan UI Ramah Anak (Branch `revisi-ui-asset`)**
+- [x] **M10: Optimasi WebP, Buah Lebih Besar, Tombol 3D, & HP Tanpa Scroll (Branch `revisi-ui-asset`)**
   - Mengompresi 13 gambar aset dari total 4.692 KB menjadi 476 KB WebP serta menambahkan preload aset pembuka dan prefetch sprite berikutnya.
-  - Memperbesar gambar buah (Level 1 dari 52px menjadi 82px, Level 2 dari 42px menjadi 64px, Level 3 menjadi 70px sampai 76px) dan keranjang anyaman.
-  - Menambahkan tombol `Dengar` langsung di samping gelembung soal, memperbesar tombol angka dan CTA, serta menandai level aktif pada peta dengan label `Ayo Main!`.
+  - Mempertahankan tata letak bersih versi awal, menghapus kotak putih di belakang apel pada keranjang Level 1, memangkas tinggi keranjang agar buah duduk alami di bibir keranjang, dan memperbesar ukuran buah (`88px` di Level 1, `72px` di Level 2, `70px` sampai `76px` di Level 3).
+  - Memperbarui tombol dengan gaya bevel 3D bertingkat agar lebih jelas disentuh.
+  - Merapikan layout ponsel (`< 640px`): maskot ringkas di samping nama, keranjang Level 2 & kartu Level 3 tetap berdampingan 2 kolom, dan jarak vertikal diringkas agar soal, buah, dan tombol jawaban muat dalam satu layar HP tanpa perlu scroll.
 
 ---
 
