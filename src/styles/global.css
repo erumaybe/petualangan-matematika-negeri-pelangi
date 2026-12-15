@@ -892,6 +892,35 @@ button:active:not(:disabled) {
   padding: 8px 12px;
   width: 100%;
   overflow-x: auto;
+  text-align: left;
+}
+
+.length-track-row.is-clickable {
+  background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+  border: 3px solid #B45309;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.75), 0 4px 0 #B45309;
+}
+
+.length-track-row.is-clickable:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%);
+  transform: translateY(-2px);
+}
+
+.length-track-row.is-tried {
+  opacity: 0.7;
+}
+
+.length-track-row.is-winner {
+  border-color: var(--color-meadow);
+  background: #DCFCE7;
+  box-shadow: 0 4px 0 #1B5E20;
+}
+
+.tried-inline-tag {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #92400E;
 }
 
 .length-track-header {

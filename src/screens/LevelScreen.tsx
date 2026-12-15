@@ -446,35 +446,80 @@ export const LevelScreen: React.FC<LevelScreenProps> = ({
   };
 
   const renderLevel4 = (q: Level4Question) => {
-    const tracks = q.itemB ? [q.itemA, q.itemB] : [q.itemA];
+    const tracks: Array<{ choice: 'A' | 'B'; label: string; units: number; color: string }> =
+      q.itemB
+        ? [
+            { choice: 'A', ...q.itemA },
+            { choice: 'B', ...q.itemB },
+          ]
+        : [{ choice: 'A', ...q.itemA }];
+
+    const renderTrackInner = (
+      track: { choice: 'A' | 'B'; label: string; units: number; color: string },
+      isWinner: boolean,
+      isTried: boolean,
+    ) => (
+      <>
+        <div className="length-track-header">
+          <span>{track.label}</span>
+          {isWinner && <CheckCircleIcon size={20} />}
+          {isTried && <span className="tried-inline-tag">Sudah dicoba</span>}
+        </div>
+        {q.objectType === 'caterpillar' ? (
+          <CaterpillarSvg units={track.units} color={track.color} label={track.label} />
+        ) : (
+          <RibbonSvg units={track.units} color={track.color} label={track.label} />
+        )}
+        {showUnitBlocks && (
+          <div
+            className="unit-blocks-row"
+            aria-label={`${track.label} memiliki ${track.units} balok satuan`}
+          >
+            {Array.from({ length: track.units }).map((_, blockIdx) => (
+              <span key={blockIdx} className="unit-block">
+                {blockIdx + 1}
+              </span>
+            ))}
+          </div>
+        )}
+      </>
+    );
 
     return (
       <>
         <div className="length-board">
-          {tracks.map((track, idx) => (
-            <div key={idx} className="length-track-row">
-              <div className="length-track-header">
-                <span>{track.label}</span>
-              </div>
-              {q.objectType === 'caterpillar' ? (
-                <CaterpillarSvg units={track.units} color={track.color} label={track.label} />
-              ) : (
-                <RibbonSvg units={track.units} color={track.color} label={track.label} />
-              )}
-              {showUnitBlocks && (
-                <div
-                  className="unit-blocks-row"
-                  aria-label={`${track.label} memiliki ${track.units} balok satuan`}
+          {tracks.map((track) => {
+            const key = `len-${track.choice}`;
+            const isTried = triedKeys.includes(key);
+            const isWinner = status === 'correct' && q.correctCompare === track.choice;
+
+            if (q.mode === 'compare-length') {
+              return (
+                <button
+                  key={track.choice}
+                  type="button"
+                  disabled={status === 'correct'}
+                  className={`length-track-row is-clickable ${isTried ? 'is-tried' : ''} ${
+                    isWinner ? 'is-winner' : ''
+                  }`}
+                  onClick={() =>
+                    q.correctCompare === track.choice
+                      ? handleCorrectAnswer()
+                      : handleWrongAttempt(key)
+                  }
+                  aria-label={`Pilih ${track.label}${isTried ? ', sudah dicoba' : ''}`}
                 >
-                  {Array.from({ length: track.units }).map((_, blockIdx) => (
-                    <span key={blockIdx} className="unit-block">
-                      {blockIdx + 1}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+                  {renderTrackInner(track, isWinner, isTried)}
+                </button>
+              );
+            }
+
+            return (
+              <div key={track.choice} className="length-track-row">
+                {renderTrackInner(track, false, false)}
+              </div>
+            );
+          })}
 
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <button
